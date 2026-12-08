@@ -16,8 +16,8 @@
 
 | | Service | What it does |
 |---|---|---|
-| 📊 | **Analytics** | Firebase event tracking |
-| 📺 | **Ads** | IronSource LevelPlay (banner, interstitial, rewarded) |
+| 📊 | **Analytics** | Firebase event tracking *(optional)* |
+| 📺 | **Ads** | IronSource LevelPlay (banner, interstitial, rewarded) *(optional)* |
 | 💳 | **Payments** | Platform IAP (Android / iOS / Mock) |
 | 🔊 | **Audio** | Crossfade music + pooled SFX |
 | 🖼️ | **UI** | Stack-based views with fade & overlay support |

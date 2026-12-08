@@ -24,25 +24,30 @@ Open `Packages/manifest.json` in your project and add these to `"dependencies"`:
 VContainer must also be installed. Add it via the Package Manager or manifest:
 
 ```json
-"jp.hadashikick.vcontainer": "https://github.com/hadashiA/VContainer.git?path=VContainer/Assets/VContainer#1.16.8"
+"jp.hadashikick.vcontainer": "https://github.com/hadashiA/VContainer.git?path=VContainer/Assets/VContainer#1.19.0"
 ```
 
-### Step 2 — Install Firebase
+> Unity 6.4+ needs VContainer 1.19.0 or newer (older versions call the now-obsolete `GetInstanceID()`).
 
-Download `FirebaseAnalytics.unitypackage` from the [Firebase console](https://firebase.google.com/) and import it by hand via **Assets > Import Package > Custom Package**.
+### Step 2 — (Optional) Install Firebase and LevelPlay
+
+Ads and Analytics compile only when their SDK is present. Without them the services are skipped (a warning is logged if their toggle is on), so desktop games need neither.
+
+- **Ads** — install `com.unity.services.levelplay` from the Package Manager. This defines `MUDIT_LEVELPLAY` automatically.
+- **Analytics** — install Firebase Analytics. As a UPM package (`com.google.firebase.analytics`) it defines `MUDIT_FIREBASE` automatically. If you import `FirebaseAnalytics.unitypackage` by hand instead, add `MUDIT_FIREBASE` to **Player Settings > Scripting Define Symbols**.
 
 ### Step 3 — Install Mudit Core
 
-In the Package Manager, click **+** and choose **Add package from git URL**. Since this is a private repo, use the SSH link:
+In the Package Manager, click **+** and choose **Add package from git URL**. Use this URL:
 
 ```
-git@github.com:Higlix/Mudit-UnityLTS6-Template.git
+https://github.com/Higlix/Mudit-Template-Unity.git
 ```
 
 Or add it directly to `manifest.json`:
 
 ```json
-"com.mudit.core": "git@github.com:Higlix/Mudit-UnityLTS6-Template.git"
+"com.mudit.core": "https://github.com/Higlix/Mudit-Template-Unity.git"
 ```
 
 ### Step 4 — Create the Boot scene

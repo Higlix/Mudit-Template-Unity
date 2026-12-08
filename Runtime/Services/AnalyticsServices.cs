@@ -1,3 +1,4 @@
+#if MUDIT_FIREBASE
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using Firebase;
@@ -30,3 +31,4 @@ namespace Mudit.Core.Services.AnalyticsServices
 		}
 	}
 }
+#endif

@@ -1,3 +1,4 @@
+#if MUDIT_LEVELPLAY
 using Cysharp.Threading.Tasks;
 using Unity.Services.LevelPlay;
 using UnityEngine;
@@ -145,3 +146,4 @@ namespace Mudit.Core.Services.AdsService
 		}
 	}
 }
+#endif

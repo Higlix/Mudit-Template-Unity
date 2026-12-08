@@ -1,7 +1,7 @@
 {
     "name": "com.mudit.core",
     "displayName": "Mudit Core",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "unity": "2022.3",
     "description": "Mobile game framework with DI-based boot sequence, service architecture, and UI management.",
     "documentationUrl": "",

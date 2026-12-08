@@ -22,6 +22,17 @@
     ],
     "autoReferenced": true,
     "defineConstraints": [],
-    "versionDefines": [],
+    "versionDefines": [
+        {
+            "name": "com.unity.services.levelplay",
+            "expression": "",
+            "define": "MUDIT_LEVELPLAY"
+        },
+        {
+            "name": "com.google.firebase.analytics",
+            "expression": "",
+            "define": "MUDIT_FIREBASE"
+        }
+    ],
     "noEngineReferences": false
 }

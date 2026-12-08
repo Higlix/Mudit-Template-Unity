@@ -6,8 +6,12 @@ using System;
 using Mudit.Core.Boot;
 using Mudit.Core.ScriptableObjects.Data;
 using Mudit.Core.Interfaces.Services;
+#if MUDIT_LEVELPLAY
 using Mudit.Core.Services.AdsService;
+#endif
+#if MUDIT_FIREBASE
 using Mudit.Core.Services.AnalyticsServices;
+#endif
 using Mudit.Core.Services.AudioService;
 using Mudit.Core.Services.LoadingService;
 using Mudit.Core.Services.SceneLoaderService;
@@ -96,12 +100,20 @@ namespace Mudit.Core.LifetimeScopes
 
 			if (isAnalyticsEnabled)
 			{
+			#if MUDIT_FIREBASE
 				builder.Register<FirebaseAnalyticsService>(Lifetime.Singleton).As<IAnalyticsService>().As<IRootService>();
+			#else
+				Debug.LogWarning("[RootLifetimeScope] Analytics enabled but Firebase is not installed (define MUDIT_FIREBASE). Skipping.");
+			#endif
 			}
 
 			if (isAdsEnabled)
 			{
+			#if MUDIT_LEVELPLAY
 				builder.Register<AdsService>(Lifetime.Singleton).As<IAdsService>().As<IRootService>();
+			#else
+				Debug.LogWarning("[RootLifetimeScope] Ads enabled but LevelPlay is not installed. Skipping.");
+			#endif
 			}
 
 			if (isAudioEnabled)

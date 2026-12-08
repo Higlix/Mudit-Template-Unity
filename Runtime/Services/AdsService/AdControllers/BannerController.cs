@@ -1,3 +1,4 @@
+#if MUDIT_LEVELPLAY
 using UnityEngine;
 using Unity.Services.LevelPlay;
 using System.Threading;
@@ -111,3 +112,4 @@ namespace Mudit.Core.Services.AdsService.AdControllers
 		}
 	}
 }
+#endif
