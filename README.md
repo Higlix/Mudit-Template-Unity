@@ -19,7 +19,7 @@
 | 📊 | **Analytics** | Firebase event tracking *(optional)* |
 | 📺 | **Ads** | IronSource LevelPlay (banner, interstitial, rewarded) *(optional)* |
 | 💳 | **Payments** | Platform IAP (Android / iOS / Mock) |
-| 🔊 | **Audio** | Crossfade music + pooled SFX |
+| 🔊 | **Audio** | Crossfade music (optional mixer group) + pooled SFX |
 | 🖼️ | **UI** | Stack-based views with fade & overlay support |
 | 🎬 | **Scenes** | Async scene loading with loading screen |
 | 💾 | **Save** | Encrypted · compressed · plain modes |

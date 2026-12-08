@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Audio;
 using System.Collections.Generic;
 
 namespace Mudit.Core.ScriptableObjects.Data
@@ -21,6 +22,8 @@ namespace Mudit.Core.ScriptableObjects.Data
 		[Range(0f, 1f)] public float DefaultSfxVolume = 1f;
 
 		[Header("Music")]
+		[Tooltip("Optional mixer group for music, e.g. to add effects like a Pitch Shifter. Empty plays straight to the output.")]
+		public AudioMixerGroup MusicGroup;
 		[SerializeField] private List<AudioEntry> musicClips = new List<AudioEntry>();
 
 		[Header("Sound Effects")]

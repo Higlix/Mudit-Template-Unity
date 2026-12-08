@@ -49,6 +49,8 @@ namespace Mudit.Core.Services.AudioService
 			// Setup Music Sources
 			musicSource = CreateSource("MusicSource_Main", true);
 			musicSourceSecondary = CreateSource("MusicSource_Sec", true);
+			if (audioData != null && audioData.MusicGroup != null)
+				musicSource.outputAudioMixerGroup = musicSourceSecondary.outputAudioMixerGroup = audioData.MusicGroup;
 
 			// Setup SFX Pool
 			for (int i = 0; i < InitialSfxPoolSize; i++)
