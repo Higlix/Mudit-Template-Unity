@@ -10,6 +10,8 @@ paths:
   - Runtime/Interfaces/Services/SaveResult.cs
   - Runtime/Enums/SaveMode.cs
   - Runtime/Serializables/Configurations/SaveConfig.cs
+  - Runtime/AssemblyInfo.cs
+  - Tests/Editor/
 related: [Boot, Samples]
 ---
 
@@ -43,8 +45,12 @@ A load returns `SaveResult<T>`: success, data and version.
 | `Runtime/Interfaces/Services/SaveResult.cs` | Load result: success, data, version; `Fail()`. |
 | `Runtime/Enums/SaveMode.cs` | `Encrypted`, `Plain`, `Compressed`, `EncryptedCompressed`. |
 | `Runtime/Serializables/Configurations/SaveConfig.cs` | Encryption key and max slots (in `ServiceData`). |
+| `Runtime/AssemblyInfo.cs` | Lets `Mudit.Core.Tests` see internals, for `RootOverride`. |
+| `Tests/Editor/SaveTests.cs` | In the `Mudit.Core.Tests` assembly (editor only, `UNITY_INCLUDE_TESTS`). Save and slot tests in a temporary folder: every `SaveMode` round-trips, typed saves, exists/delete/delete all, a missing key fails, overwrite, slots create/delete/list, slots keep data apart, the active slot survives a restart, out-of-range slots throw. |
 
 ## Gotchas
 
 - **Change the encryption key** in `ServiceData → SaveConfig` before shipping. Until then `SaveService` warns at boot.
-- **The sample's `TestWorker` runs save self-tests on every main-menu load and ends by deleting every save** (`DeleteAllAsync`). Games that import the sample must remove it before they save anything. See [Samples](Samples.md).
+- **Tests never touch real saves.** Both services save under `Application.persistentDataPath/saves` unless their `internal RootOverride` is set before `InitializeAsync`; only the test assembly can set it. A new save test must use the same temporary-folder setup as `SaveTests`.
+- **Async tests in EditMode go through `Run(...)`** in `SaveTests`, a real `yield return` iterator around `UniTask.ToCoroutine`. Returning `UniTask.ToCoroutine` directly from a `[UnityTest]` or `[UnitySetUp]` crashes the EditMode runner with a `NullReferenceException` in `SetEnumeratorPC`.
+- **Running these tests** needs a game whose `Packages/manifest.json` lists the package under `"testables": ["com.mudit.core"]`. They then show up beside the game's own EditMode tests.

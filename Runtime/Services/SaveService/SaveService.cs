@@ -18,6 +18,9 @@ namespace Mudit.Core.Services.SaveService
 		private bool autoBackup;
 		private readonly SemaphoreSlim writeLock = new(1, 1);
 
+		// Tests only (Mudit.Core.Tests): a folder to use instead of persistentDataPath/saves, so they never touch real saves.
+		internal string RootOverride;
+
 		public async UniTask InitializeAsync(ServiceData settings)
 		{
 			SaveConfig config = settings.SaveConfig;
@@ -26,7 +29,7 @@ namespace Mudit.Core.Services.SaveService
 			defaultMode = config.GetDefaultSaveMode;
 			autoBackup = config.GetEnableAutoBackup;
 
-			basePath = Path.Combine(Application.persistentDataPath, "saves");
+			basePath = RootOverride ?? Path.Combine(Application.persistentDataPath, "saves");
 			Directory.CreateDirectory(basePath);
 
 #if DEVELOPMENT_BUILD || UNITY_EDITOR

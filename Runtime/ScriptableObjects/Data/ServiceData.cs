@@ -14,7 +14,7 @@ namespace Mudit.Core.ScriptableObjects.Data
 
 		[Header("Save")]
 		[SerializeField]
-		private SaveConfig saveConfig;
+		private SaveConfig saveConfig = new SaveConfig(); // never null, even for a ServiceData made in code (tests)
 		public SaveConfig SaveConfig => saveConfig;
 
 		[Header("General")]

@@ -31,5 +31,5 @@ There is no Unity job. UnlandSnow's CI compiles and tests the package through th
 
 ## Gotchas
 
-- **What counts as code:** `.cs`, shaders, `.py` and `.yml` files under `Runtime/`, `Editor/`, `Samples~/`, `Tools~/` and `.github/workflows/`, plus the hook scripts. Each one needs a row on exactly one `code/` page.
+- **What counts as code:** `.cs`, shaders, `.py` and `.yml` files under `Runtime/`, `Editor/`, `Tests/`, `Samples~/`, `Tools~/` and `.github/workflows/`, plus the hook scripts. Each one needs a row on exactly one `code/` page.
 - **Files at the package root need `.meta` files.** `AGENTS.md`, `CLAUDE.md`, `README.md` and `LICENSE` sit outside any `~` folder, so Unity imports them. Without a `.meta`, the read-only package cache warns about every one.
