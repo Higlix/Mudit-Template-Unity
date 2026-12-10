@@ -1,4 +1,8 @@
-# Mudit Core
+---
+summary: Setting up Mudit Core in a new Unity project, step by step, plus the architecture, adding a service, the UI system and the built-in services.
+---
+
+# Mudit Core setup
 
 Mobile game framework with DI-based boot sequence, service architecture, and UI management.
 
@@ -366,4 +370,4 @@ This shows the loading screen, loads the scene, sets up UI from `SceneUIDatabase
 | UI | `IUIService` | View stack, scene-based UI, show/hide/back |
 | Scene Loader | `ISceneLoaderService` | Scene transitions with loading screen |
 | Loading | `ILoadingService` | Loading screen show/hide |
-| Save | `ISaveService` | Interface only — implement per project |
+| Save | `ISaveService`, `ISaveSlotManager` | Versioned saves (plain, compressed, encrypted) and numbered save slots |
