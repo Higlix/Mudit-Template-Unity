@@ -4,7 +4,6 @@ using VContainer;
 using Cysharp.Threading.Tasks;
 using Mudit.Core.Interfaces.Services;
 using Mudit.Core.Services.UIService;
-using Mudit.Samples.LifetimeScopes;
 
 namespace Mudit.Core.UI.Views
 {
@@ -17,14 +16,11 @@ namespace Mudit.Core.UI.Views
 		private IUIService uiService;
 		private ISceneLoaderService sceneLoaderService;
 
-		private TestSpeaker testSpeaker;
-
 		[Inject]
-		public void Construct(IUIService uiService, ISceneLoaderService sceneLoaderService) // TestSpeaker testSpeaker)
+		public void Construct(IUIService uiService, ISceneLoaderService sceneLoaderService)
 		{
 			this.uiService = uiService;
 			this.sceneLoaderService = sceneLoaderService;
-			// this.testSpeaker = testSpeaker;
 		}
 
 		public override async UniTask Initialize()
