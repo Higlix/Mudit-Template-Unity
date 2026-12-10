@@ -10,6 +10,8 @@
   <img alt="Platforms" src="https://img.shields.io/badge/Platforms-Android%20%7C%20iOS-success">
 </p>
 
+> **Docs:** start at [`Documentation~/INDEX.md`](Documentation~/INDEX.md) (setup guide, one page per system). Contributing, human or agent: read [`AGENTS.md`](AGENTS.md) first.
+
 ---
 
 ## ✨ What you get
