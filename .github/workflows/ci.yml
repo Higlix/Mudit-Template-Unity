@@ -1,0 +1,39 @@
+# CI for every PR into main (see Documentation~/code/Tooling.md).
+# Public repo: GitHub-hosted runners only. Never point this at a self-hosted runner.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rules:
+    name: PR rules, docs and tooling tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: PR rules (branch name, Closes #issue)
+        if: github.event_name == 'pull_request'
+        env:
+          BRANCH: ${{ github.head_ref }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: python3 Tools~/CI/pr_rules.py
+      - name: Tooling tests
+        run: |
+          python3 Tools~/Git/test_pre_push.py
+          python3 Tools~/Docs/test_docs.py
+          python3 Tools~/CI/test_pr_rules.py
+      - name: Docs check
+        run: python3 Tools~/Docs/docs.py check --base origin/${{ github.base_ref || 'main' }}

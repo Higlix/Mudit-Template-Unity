@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+"""Refuses pushes that break the repo's branch rules (see AGENTS.md, "Workflow").
+
+Git feeds one line per ref being pushed: <local ref> <local sha> <remote ref> <remote sha>.
+- No push to main or master: changes reach main through a PR.
+- A pushed branch is named <issue#>-<slug>, e.g. 42-zombie-wall-attack.
+Deleting a branch and pushing tags are allowed. Install once per clone:
+    git config core.hooksPath Tools~/Git/hooks
+"""
+import re
+import sys
+
+PROTECTED = {"main", "master"}
+BRANCH = re.compile(r"^[0-9]+-[a-z0-9][a-z0-9-]*$")
+DELETE = "0" * 40
+
+
+def problems(lines):
+    out = []
+    for line in lines:
+        parts = line.split()
+        if len(parts) != 4:
+            continue
+        _, local_sha, remote_ref, _ = parts
+        if not remote_ref.startswith("refs/heads/") or local_sha.strip("0") == "":
+            continue  # tags, and deleting a branch
+        name = remote_ref[len("refs/heads/"):]
+        if name in PROTECTED:
+            out.append(f"'{name}' is protected: push a branch and open a PR.")
+        elif not BRANCH.match(name):
+            out.append(f"'{name}' should be <issue#>-<slug>, e.g. 42-zombie-wall-attack.")
+    return out
+
+
+if __name__ == "__main__":
+    found = problems(sys.stdin.read().splitlines())
+    for p in found:
+        print("pre-push: " + p, file=sys.stderr)
+    sys.exit(1 if found else 0)
