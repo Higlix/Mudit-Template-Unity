@@ -17,6 +17,9 @@ namespace Mudit.Core.Services.SaveSlotManager
 		private int activeSlot;
 		private int maxSlots;
 
+		// Tests only (Mudit.Core.Tests): a folder to use instead of persistentDataPath/saves, so they never touch real saves.
+		internal string RootOverride;
+
 		[Inject]
 		public SaveSlotManager(ISaveService saveService)
 		{
@@ -30,7 +33,7 @@ namespace Mudit.Core.Services.SaveSlotManager
 		{
 			SaveConfig config = settings.SaveConfig;
 			maxSlots = config.GetMaxSlots;
-			savesRoot = Path.Combine(Application.persistentDataPath, "saves");
+			savesRoot = RootOverride ?? Path.Combine(Application.persistentDataPath, "saves");
 			Directory.CreateDirectory(savesRoot);
 
 			int storedSlot = await ReadSlotIndexAsync();

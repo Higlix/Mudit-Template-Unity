@@ -46,7 +46,7 @@ Step-by-step project setup is in [the setup guide](../guides/setup.md).
 | `Runtime/Boot/AppBootstrapper.cs` | Awaits `InitializeAsync` on every `IRootService` in order. |
 | `Runtime/Boot/EditorBootStrapper.cs` | Editor only: before the first scene loads, redirects to the scene named "Boot" and remembers the original as `TargetScene`. |
 | `Runtime/Interfaces/Services/IRootService.cs` | The one interface every booted service implements: `UniTask InitializeAsync(ServiceData)`. |
-| `Runtime/ScriptableObjects/Data/ServiceData.cs` | Settings handed to every service at boot: IronSource and save config, store IDs, game name, analytics and ads keys. |
+| `Runtime/ScriptableObjects/Data/ServiceData.cs` | Settings handed to every service at boot: IronSource and save config, store IDs, game name, analytics and ads keys. `SaveConfig` defaults to a new one, so a `ServiceData` made in code works. |
 | `Runtime/ScriptableObjects/Data/ScopeRegistryData.cs` | Scope prefabs by type (`Get<T>()`), and the scene to load after boot. |
 | `Runtime/ScriptableObjects/Data/AppData.cs` | App settings: a `Debug` flag and a target `FPS`. |
 | `Editor/VContainerSettingsPreloader.cs` | Adds the project's `VContainerSettings` to Preloaded Assets when it's missing. VContainer only finds its settings there, and an imported sample can't set it. |

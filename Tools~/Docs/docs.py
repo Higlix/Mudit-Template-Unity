@@ -29,7 +29,7 @@ INDEX = "Documentation~/INDEX.md"
 SECTIONS = [("code", "Code: one page per system"), ("design", "Design"), ("guides", "Guides"), ("decisions", "Decisions")]
 
 # What counts as code: it needs a code/ page.
-CODE_ROOTS = ("Runtime/", "Editor/", "Samples~/", "Tools~/", ".github/workflows/")
+CODE_ROOTS = ("Runtime/", "Editor/", "Tests/", "Samples~/", "Tools~/", ".github/workflows/")
 CODE_EXT = (".cs", ".shader", ".hlsl", ".cginc", ".py", ".yml", ".yaml")
 CODE_DIRS = ("Tools~/Git/hooks/",)  # scripts without an extension
 # ---------- end of repo settings ----------
